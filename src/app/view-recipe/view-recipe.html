@@ -1,0 +1,73 @@
+<app-header></app-header>
+<div class="container my-5">
+    <div class="row mb-5" id="recipe">
+        <div class="col-lg-6">
+            <a routerLink="/all-recipes" class="mb-2">Back to Recipe List</a>
+            <br>
+            <img class="img-fluid" [src]="recipe?.image" alt="">
+            <div class="d-flex justify-content-between m-3">
+                <button (click)="downloadRecipe()" class="btn btn-success">Download The Recipe</button>
+                <button (click)="saveRecipe()" class="btn btn-primary">Save The Recipe</button>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <h1>{{recipe?.name}}</h1>
+            <div class="d-flex justify-content-between my-5">
+                <p class="fw-bolder ">Cuisine:{{recipe?.cuisine}}</p>
+                <p class="fw-bolder">Servings:{{recipe?.servings}}</p>
+                <p class="fw-bolder">Mode of Cooking:{{recipe?.difficulty}}</p>
+            </div>
+            <div class="d-flex justify-content-evenly">
+                <div class="d-flex flex-column align-items-center">
+                    <img width="70px" src="https://tse2.mm.bing.net/th?id=OIP.xy52jM0FuazKAQTfeyvo_gHaHa&pid=Api&P=0&h=180" alt="">
+                    <p class="fw-bolder">Prepration Time</p>
+                    <h6><span>{{recipe?.prepTimeMinutes}}</span>Minutes</h6>
+                </div>
+                <div class="d-flex flex-column align-items-center">
+                    <img width="70px" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrG2-RX5iWkfrJF0qpeNb2kw_IE2qwIgnHJg&s" alt="">
+                    <p class="fw-bolder">Cooking Time</p>
+                    <h6><span>{{recipe?.cookTimeMinutes}}</span>Minutes</h6>
+                </div>
+                <div class="d-flex flex-column align-items-center">
+                    <img width="70px" src="https://cdn1.iconfinder.com/data/icons/fitness-sport/512/calories-512.png" alt="">
+                    <p class="fw-bolder">calories Per Serving</p>
+                    <h6><span>{{recipe?.caloriesPerServing}}</span></h6>
+                </div>
+
+            </div>
+            <div class="my-3">
+                <h2>Ingredients Needed</h2>
+                <ol>
+                    @for(item of recipe?.ingredients;track $index){
+                        <li>{{item}}</li>
+                    }
+                </ol>
+            </div>
+             <div class="my-3">
+                <h2>Cooking Instructions</h2>
+                <ol>
+                    @for(item of recipe?.instructions;track $index){
+                        <li>{{item}}</li>
+                    }
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="mb-5">
+        <h1>Related Recipes</h1>
+        <div class="row my-3">
+            <!-- each recipe Card -->
+                @for(item of relatedRecipes; track $index){
+                    <div class="col-lg-4">
+                        <div routerLink="/recipe/{{item._id}}/view" class="p-3">
+                            <img [src]="item?.image" class="card-img" alt="Recipe image not Loadinggg">
+                            <div class="card-body">
+                                <h5 class="card-title">{{item?.name}}</h5>
+                            </div>
+                        </div>  
+                    </div>
+                }
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

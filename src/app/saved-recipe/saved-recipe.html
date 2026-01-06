@@ -1,0 +1,25 @@
+<app-header></app-header>
+<div class="container">
+    <div class="text-center row align-items-center justify-content-center text-light p-5 bg-success fs-1">Your Recipe Collection!!</div>
+    <div class="row my-5">
+        @if(allRecipes.length>0){
+             <!-- each recipe Card -->
+            @for(recipe of allRecipes; track $index){
+                <div class="col-lg-3">
+                    <div class="p-3">
+                        <img routerLink="/recipe/{{recipe.recipeId}}/view" [src]="recipe.image" class="card-img" alt="Recipe image not Loadinggg">
+                        <div class="card-body">
+                            <h5 class="card-title">{{recipe.name}}</h5>
+                            <button (click)="removeSaveRecipe(recipe._id)" class="btn"><i class="fa-solid fa-trash text-danger"></i></button>
+                        </div>
+                    </div>  
+                 </div>
+            }
+
+        }@else {
+            <div class="fw-bolder fs-3 text-center">Your Recipe Collection is Empty!!!! <span routerLink="/all-recipes">Add More....</span></div>
+        }
+
+    </div>
+</div>
+<app-footer></app-footer>

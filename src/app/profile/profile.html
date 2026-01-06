@@ -1,0 +1,34 @@
+<app-header></app-header>
+<div class="container">
+    <!-- profile updation -->
+     <div class="my-5 container text-center ">
+        <h1>MY PROFILE</h1>
+        <label>
+            <input (change)="getFile($event)" type="file" style="display:none;">
+            <img width="200px" height="200px" [src]="profileImage" alt="">
+        </label>
+        <br>
+        <button (click)="updateprofile()" class="btn btn-success m-3">Update Profile Image</button>
+     </div>
+     <!-- download recipe section -->
+      <h3>Download Recipe List</h3>
+      <div class="row my-5">
+         @if(allRecipes.length>0){
+             <!-- each recipe Card -->
+            @for(recipe of allRecipes; track $index){
+                <div class="col-lg-3">
+                    <div class="p-3">
+                        <img  [src]="recipe.recipeImage" class="card-img" alt="Recipe image not Loadinggg">
+                        <div class="card-body">
+                            <h5 class="card-title">{{recipe.recipeName}}</h5>
+                        </div>
+                    </div>  
+                 </div>
+            }
+
+        }@else {
+            <div class="fw-bolder fs-3 text-center">No Downloads Yet!!!</div>
+        }
+      </div>
+</div>
+<app-footer></app-footer>
